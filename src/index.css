@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-bg: #fbfbfa;
+    --paper-grid: #e2e8f0;
+    --paper-line: #cbd5e1;
+    --paper-margin: #fca5a5;
+    --ink-color: #1e293b;
+    --canvas-shadow: rgba(0, 0, 0, 0.04) 0px 4px 20px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: #f1f3f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+  }
+}
+
+/* Custom Paper Textures */
+.paper-ruled {
+  background-color: var(--paper-bg);
+  background-image: 
+    linear-gradient(90deg, transparent 59px, var(--paper-margin) 60px, transparent 61px),
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+}
+
+.paper-grid {
+  background-color: var(--paper-bg);
+  background-image: 
+    linear-gradient(var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+}
+
+.paper-blank {
+  background-color: var(--paper-bg);
+}
+
+/* Handwriting math font styling */
+.math-handwriting {
+  font-family: "Caveat", "Kalam", "Comic Sans MS", cursive, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Inline answer projection pulse */
+@keyframes answer-pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-answer-pop {
+  animation: answer-pop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
